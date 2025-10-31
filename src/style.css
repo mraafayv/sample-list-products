@@ -4,3 +4,30 @@
     padding: 2rem;
 }
 
+:root {
+  --color-category-beauty: #ffe4e1;
+  --color-category-fragrances: #f0e6ff;
+  --color-category-furniture: #e6f3ff;
+  --color-category-groceries: #e6ffe6;
+  --color-category-home-decoration: #fff9e6;
+  --color-category-kitchen-accessories: #ffe6cc;
+  --color-category-laptops: #f0f0f0;
+  --color-category-mens-shirts: #e6f2ff;
+  --color-category-mens-shoes: #ffe6f0;
+  --color-category-mens-watches: #fff0e6;
+  --color-category-mobile-accessories: #e6fff2;
+  --color-category-motorcycle: #ffe6e6;
+  --color-category-skin-care: #f5e6ff;
+  --color-category-smartphones: #e6e6ff;
+  --color-category-sports-accessories: #e6ffe6;
+  --color-category-sunglasses: #ffffe6;
+  --color-category-tablets: #f0f0f0;
+  --color-category-tops: #ffe6f0;
+  --color-category-vehicle: #e6f0ff;
+  --color-category-womens-bags: #ffe6cc;
+  --color-category-womens-dresses: #f0e6ff;
+  --color-category-womens-jewellery: #ffe6e6;
+  --color-category-womens-shoes: #e6f0ff;
+  --color-category-womens-watches: #fff9e6;
+  --color-category-default: #f5f5f5;
+}
