@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { downloadProductList } from './download-product-list.ts'
+import { downloadProductList } from './utils/download-product-list.ts'
 import { Product } from './types.ts'
 
 const data = ref<Product[]>([])

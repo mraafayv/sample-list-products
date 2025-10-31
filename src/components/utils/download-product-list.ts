@@ -1,4 +1,4 @@
-import type { Product } from './types.ts'
+import type { Product } from '../types.ts'
 
 export const downloadProductList = async (): Promise<Product[]> => {
 	try {
