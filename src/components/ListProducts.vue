@@ -22,6 +22,10 @@ const toggleSort = () => {
 	isSorted.value = !isSorted.value
 }
 
+const deleteProduct = (productId: number) => {
+	data.value = data.value.filter(product => product.id !== productId)
+}
+
 onMounted(async () => {
 	data.value = await downloadProductList()
 })
@@ -47,6 +51,7 @@ onMounted(async () => {
           <th>Category</th>
           <th>Average Rating</th>
           <th>Price</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -59,6 +64,16 @@ onMounted(async () => {
           <td>{{ product.category }}</td>
           <td>{{ product.rating }}</td>
           <td>${{ product.price.toFixed(2) }}</td>
+          <td class="actions-cell">
+            <button class="delete-button" @click="deleteProduct(product.id)" title="Delete product">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <line x1="10" y1="11" x2="10" y2="17"></line>
+                <line x1="14" y1="11" x2="14" y2="17"></line>
+              </svg>
+            </button>
+          </td>
         </tr>
       </tbody>
     </table>
@@ -141,5 +156,31 @@ onMounted(async () => {
   max-height: 80px;
   object-fit: cover;
   border-radius: 4px;
+}
+
+.actions-cell {
+  text-align: center;
+}
+
+.delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  background-color: #ff4444;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-button:hover {
+  background-color: #cc0000;
+  transform: scale(1.1);
+}
+
+.delete-button:active {
+  transform: scale(0.95);
 }
 </style>
