@@ -5,6 +5,11 @@ import { Product } from './types.ts'
 
 const data = ref<Product[]>([])
 
+const getCategoryColorVariable = (category: string): string => {
+	const cssVariableName = `--color-category-${category}`
+	return `var(${cssVariableName}, var(--color-category-default))`
+}
+
 onMounted(async () => {
 	data.value = await downloadProductList()
 })
@@ -24,7 +29,7 @@ onMounted(async () => {
         </tr>
       </thead>
       <tbody>
-        <tr v-for="product in data" :key="product.id">
+        <tr v-for="product in data" :key="product.id" :style="{ backgroundColor: getCategoryColorVariable(product.category) }">
           <td class="thumbnail-cell">
             <img :src="product.thumbnail" :alt="product.title" class="product-thumbnail" />
           </td>
