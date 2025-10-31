@@ -1,13 +1,25 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, computed } from 'vue'
 import { downloadProductList } from './utils/download-product-list.ts'
 import { Product } from './types.ts'
 
 const data = ref<Product[]>([])
+const isSorted = ref(false)
 
 const getCategoryColorVariable = (category: string): string => {
 	const cssVariableName = `--color-category-${category}`
 	return `var(${cssVariableName}, var(--color-category-default))`
+}
+
+const sortedData = computed(() => {
+	if (!isSorted.value) {
+		return data.value
+	}
+	return [...data.value].sort((a, b) => a.price - b.price)
+})
+
+const toggleSort = () => {
+	isSorted.value = !isSorted.value
 }
 
 onMounted(async () => {
@@ -17,6 +29,15 @@ onMounted(async () => {
 
 <template>
   <div class="container">
+    <div class="header">
+      <button
+        :class="['sort-button', { 'sort-button--active': isSorted }]"
+        @click="toggleSort"
+      >
+        {{ isSorted ? 'Price: Low to High' : 'Sort by Price' }}
+      </button>
+    </div>
+
     <table class="products-table">
       <thead>
         <tr>
@@ -29,7 +50,7 @@ onMounted(async () => {
         </tr>
       </thead>
       <tbody>
-        <tr v-for="product in data" :key="product.id" :style="{ backgroundColor: getCategoryColorVariable(product.category) }">
+        <tr v-for="product in sortedData" :key="product.id" :style="{ backgroundColor: getCategoryColorVariable(product.category) }">
           <td class="thumbnail-cell">
             <img :src="product.thumbnail" :alt="product.title" class="product-thumbnail" />
           </td>
@@ -48,6 +69,39 @@ onMounted(async () => {
 .container {
   padding: 20px;
   overflow-x: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.sort-button {
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 2px solid #333;
+  background-color: transparent;
+  color: #333;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sort-button:hover {
+  background-color: #f0f0f0;
+}
+
+.sort-button--active {
+  background-color: #151515;
+  border-color: #151515;
+  color: white;
+}
+
+.sort-button--active:hover {
+  background-color: #151515;
+  border-color: #151515;
 }
 
 .products-table {
