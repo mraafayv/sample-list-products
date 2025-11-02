@@ -3,6 +3,7 @@ import { onMounted } from "vue";
 import { downloadProductList } from "./utils/download-product-list.ts";
 import { useProductManagement } from "../composables/useProductManagement.ts";
 import { useCategoryColors } from "../composables/useCategoryColors.ts";
+import VueStarRating from "vue-star-rating";
 
 const { products, sortedProducts, isSorted, toggleSort, deleteProduct } =
   useProductManagement();
@@ -54,7 +55,16 @@ onMounted(async () => {
           <td>{{ product.id }}</td>
           <td>{{ product.title }}</td>
           <td>{{ product.category }}</td>
-          <td>{{ product.rating }}</td>
+          <td>
+            <vue-star-rating
+              :rating="product.rating"
+              :read-only="true"
+              :show-rating="true"
+              inactive-color="#E0E0E0"
+              active-color="#FFD700"
+              :star-size="18"
+            ></vue-star-rating>
+          </td>
           <td>${{ product.price.toFixed(2) }}</td>
           <td class="actions-cell">
             <button
@@ -190,4 +200,5 @@ onMounted(async () => {
 .delete-button:active {
   transform: scale(0.95);
 }
+
 </style>

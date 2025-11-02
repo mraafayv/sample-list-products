@@ -11,6 +11,9 @@ importers:
       vue:
         specifier: ^3.4.31
         version: 3.4.36(typescript@5.5.4)
+      vue-star-rating:
+        specifier: ^2.1.0
+        version: 2.1.0(typescript@5.5.4)
     devDependencies:
       '@biomejs/biome':
         specifier: 1.8.3
@@ -699,6 +702,9 @@ packages:
   vscode-uri@3.0.8:
     resolution: {integrity: sha512-AyFQ0EVmsOZOlAnxoFOGOq1SQDWAB7C6aqMGS23svWAllfOaxbuFvcT8D1i8z3Gyn8fraVeZNNmN6e9bxxXkKw==}
 
+  vue-star-rating@2.1.0:
+    resolution: {integrity: sha512-LnhuQPi4hkRg7egKls+iqtL1U0RTN2gQkdLsJN7acyynMsSc9epHLzk8McJS+bR0OzfG98zNFq7mxAyuSb/okQ==}
+
   vue-tsc@2.0.29:
     resolution: {integrity: sha512-MHhsfyxO3mYShZCGYNziSbc63x7cQ5g9kvijV7dRe1TTXBRLxXyL0FnXWpUF1xII2mJ86mwYpYsUmMwkmerq7Q==}
     hasBin: true
@@ -1294,6 +1300,12 @@ snapshots:
       - terser
 
   vscode-uri@3.0.8: {}
+
+  vue-star-rating@2.1.0(typescript@5.5.4):
+    dependencies:
+      vue: 3.4.36(typescript@5.5.4)
+    transitivePeerDependencies:
+      - typescript
 
   vue-tsc@2.0.29(typescript@5.5.4):
     dependencies:
