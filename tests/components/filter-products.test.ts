@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { filterProducts } from '../../src/components/utils/filter-products'
+import { filterProducts } from '../../src/utils/filter-products'
 
 describe('filter-products', () => {
 	it('returns only products below 100', () => {

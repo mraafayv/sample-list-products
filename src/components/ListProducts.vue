@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
-import { downloadProductList } from "./utils/download-product-list.ts";
+import { downloadProductList } from "../utils/download-product-list.ts";
 import { useProductManagement } from "../composables/useProductManagement.ts";
 import { useCategoryColors } from "../composables/useCategoryColors.ts";
 import VueStarRating from "vue-star-rating";
